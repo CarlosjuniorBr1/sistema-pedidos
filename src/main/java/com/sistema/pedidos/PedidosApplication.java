@@ -1,13 +1,20 @@
 package com.sistema.pedidos;
 
+import com.sistema.pedidos.entities.Client;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class PedidosApplication {
+public class PedidosApplication implements CommandLineRunner {
 
 	public static void main(String[] args) {
 		SpringApplication.run(PedidosApplication.class, args);
 	}
 
+	@Override
+	public void run(String... args) throws Exception {
+		Client c1  = new Client(null, "Alex Green", "alex@gmail.com");
+
+	}
 }
