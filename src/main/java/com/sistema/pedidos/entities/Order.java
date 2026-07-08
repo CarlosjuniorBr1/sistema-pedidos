@@ -1,7 +1,11 @@
 package com.sistema.pedidos.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import kotlin.time.Instant;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tb_order")
@@ -16,6 +20,10 @@ public class Order {
     @ManyToOne
     @JoinColumn(name = "client_id") // identificar a chave estrangeira
     private Client client;
+
+    @JsonIgnore // evitando loops na serialização
+    @OneToMany(mappedBy = "order")
+    private List<OrderItem> items = new ArrayList<>();
 
     public Order(Long id, Instant moment, OrderStatus status, Client client) {
         this.id = id;
@@ -62,4 +70,9 @@ public class Order {
     public void setClient(Client client) {
         this.client = client;
     }
+
+    public List<OrderItem> getItems() {
+        return items;
+    }
+
 }
