@@ -3,7 +3,7 @@ package com.sistema.pedidos.entities;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "tb_ordem_item")
+@Table(name = "tb_order_item")
 public class OrderItem {
 
     @Id

@@ -2,8 +2,9 @@ package com.sistema.pedidos.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import kotlin.time.Instant;
 
+
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,19 +26,17 @@ public class Order {
     @OneToMany(mappedBy = "order")
     private List<OrderItem> items = new ArrayList<>();
 
+    public Order() {
+    }
+
     public Order(Long id, Instant moment, OrderStatus status, Client client) {
+        super();
         this.id = id;
         this.moment = moment;
         this.status = status;
         this.client = client;
     }
 
-    public Order() {
-
-    }
-
-    public Order(Long id, java.time.Instant parse, OrderStatus orderStatus, Client c1) {
-    }
 
     public Long getId() {
         return id;
